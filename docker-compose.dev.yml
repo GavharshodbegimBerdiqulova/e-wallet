@@ -1,0 +1,9 @@
+# Faqat ishlab chiqish uchun: servislarni gateway'siz Postman'da sinash.
+# docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  auth-service:
+    ports: ["127.0.0.1:8001:8000"]
+  wallet-service:
+    ports: ["127.0.0.1:8002:8000"]
+  notification-service:
+    ports: ["127.0.0.1:8003:8000"]
