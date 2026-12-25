@@ -80,12 +80,12 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 ## 4-bosqich. Eventlar va notification-service
 
-- [ ] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`)
-- [ ] 4.2 `Notification` va `ProcessedEvent` modellari, migratsiya
-- [ ] 4.3 Consumer: `wallet.#`, `event_id` bo'yicha deduplikatsiya, `ack` commit'dan keyin
-- [ ] 4.4 Yaroqsiz xabar DLQ'ga
-- [ ] 4.5 `GET /api/v1/notifications/my` (o'qilgan/o'qilmagan filtri), o'qilgan deb belgilash
-- [ ] 4.6 Test: takroriy event bitta bildirishnoma yaratadi
+- [x] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`) ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 4.2 `Notification` va `ProcessedEvent` modellari, migratsiya ✅ 2026-12-25
+- [x] 4.3 Consumer: `wallet.#`, `event_id` bo'yicha deduplikatsiya, `ack` commit'dan keyin ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 4.4 Yaroqsiz xabar DLQ'ga ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 4.5 `GET /api/v1/notifications/my` (o'qilgan/o'qilmagan filtri), o'qilgan deb belgilash ✅ 2026-12-25
+- [x] 4.6 Test: takroriy event bitta bildirishnoma yaratadi ✅ 2026-12-25
 
 **2-hafta nazorati:** gateway, RabbitMQ, notification ulangan; concurrency va idempotency testlari o'tadi.
 

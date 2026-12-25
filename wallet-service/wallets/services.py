@@ -1,6 +1,7 @@
 from django.db import transaction
 from rest_framework.exceptions import ValidationError
 
+from .events import publish
 from .exceptions import InsufficientFunds, WalletNotFound
 from .models import Transaction, Wallet
 
@@ -25,9 +26,13 @@ def topup(user_id, amount):
         raise WalletNotFound()
     wallet.balance += amount
     wallet.save()
-    return Transaction.objects.create(
+    result = Transaction.objects.create(
         wallet=wallet, type=Transaction.Type.TOPUP, amount=amount, balance_after=wallet.balance
     )
+    # event faqat tranzaksiya commit bo'lgandan keyin chiqadi
+    event = {"user_id": user_id, "amount": amount}
+    transaction.on_commit(lambda: publish("wallet.topup.completed", event))
+    return result
 
 
 @transaction.atomic
@@ -63,4 +68,12 @@ def transfer(user_id, email, amount):
         balance_after=receiver.balance,
         reference_id=out.reference_id,
     )
+    event = {
+        "sender_id": sender.user_id,
+        "sender_email": sender.email,
+        "receiver_id": receiver.user_id,
+        "receiver_email": receiver.email,
+        "amount": amount,
+    }
+    transaction.on_commit(lambda: publish("wallet.transfer.completed", event))
     return out

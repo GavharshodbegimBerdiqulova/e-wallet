@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
 
 from django.db import connection
 from django.test import TransactionTestCase
@@ -22,6 +23,7 @@ def run_parallel(functions):
         return list(pool.map(call, functions))
 
 
+@patch("wallets.services.publish", new=lambda *args: None)
 class ConcurrencyTests(TransactionTestCase):
     def setUp(self):
         open_wallet(1, "ali@test.uz")
