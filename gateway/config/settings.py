@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+from corsheaders.defaults import default_headers
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-secret-key-change-me")
@@ -17,6 +19,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "proxy.middleware.gateway_middleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -41,8 +44,16 @@ SPECTACULAR_SETTINGS = {"TITLE": "gateway", "VERSION": "1.0.0"}
 
 JWT_SIGNING_KEY = os.environ.get("JWT_SIGNING_KEY", "dev-only-jwt-key-change-me-32-bytes-min")
 CORS_ALLOWED_ORIGINS = os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+CORS_ALLOW_HEADERS = [*default_headers, "idempotency-key"]
 SERVICES = {
     "auth": os.environ.get("AUTH_SERVICE_URL", "http://localhost:8001"),
     "wallet": os.environ.get("WALLET_SERVICE_URL", "http://localhost:8002"),
     "notification": os.environ.get("NOTIFICATION_SERVICE_URL", "http://localhost:8003"),
+}
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "INFO"},
 }

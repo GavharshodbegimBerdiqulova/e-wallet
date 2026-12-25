@@ -71,12 +71,12 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 ## 3-bosqich. gateway
 
-- [ ] 3.1 So'rovni kerakli servisga uzatish (routing)
-- [ ] 3.2 JWT tekshiruvi (register, login, refresh ochiq)
-- [ ] 3.3 Mijoz yuborgan `X-User-Id`ni o'chirish, o'zinikini qo'shish
-- [ ] 3.4 `X-Correlation-Id` yaratish va uzatish
-- [ ] 3.5 CORS va servis ishlamayotgandagi xato javobi
-- [ ] 3.6 Test: tokensiz 401, soxta `X-User-Id` o'tmaydi
+- [x] 3.1 So'rovni kerakli servisga uzatish (routing) ✅ 2026-12-25
+- [x] 3.2 JWT tekshiruvi (register, login, refresh ochiq) ✅ 2026-12-25
+- [x] 3.3 Mijoz yuborgan `X-User-Id`ni o'chirish, o'zinikini qo'shish ✅ 2026-12-25
+- [x] 3.4 `X-Correlation-Id` yaratish va uzatish ✅ 2026-12-25
+- [x] 3.5 CORS va servis ishlamayotgandagi xato javobi ✅ 2026-12-25
+- [x] 3.6 Test: tokensiz 401, soxta `X-User-Id` o'tmaydi ✅ 2026-12-25
 
 ## 4-bosqich. Eventlar va notification-service
 
