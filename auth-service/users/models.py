@@ -9,6 +9,10 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
+    def get_by_natural_key(self, email):
+        # login'da email katta harfda yozilsa ham topiladi
+        return self.get(email=email.strip().lower())
+
 
 class User(AbstractBaseUser):
     email = models.EmailField(unique=True)
