@@ -1,0 +1,116 @@
+# E-Wallet: bajarish rejasi
+
+TZ: [texnik-topshiriq.pdf](texnik-topshiriq.pdf)
+
+**Belgilash:** `[ ]` qilinmagan, `[x]` bajarilgan (yonida sana: `✅ 2026-12-25`).
+Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
+
+**Har bir bosqich tartibi:** feature branch → kod → test → qisqa tushuntirish → commit → merge request.
+
+---
+
+## 0-bosqich. Tayyorgarlik
+
+- [x] 0.1 Monorepo skeleti (papkalar, `Dockerfile`, `requirements.txt`) ✅ 2026-12-25
+- [x] 0.2 `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`, `.gitignore` yozildi ✅ 2026-12-25 (ishga tushirib tekshirilmagan)
+- [x] 0.3 Skelet commit qilindi ✅ 2026-12-25
+- [ ] 0.4 Docker Desktop o'rnatish
+- [ ] 0.5 `.env.example`dan `.env` yaratish
+- [ ] 0.6 `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build` bilan tekshirish
+
+## 1-bosqich. auth-service (branch: `feature/auth-service`)
+
+### 1A. Asos
+- [x] 1.1 `settings.py`: PostgreSQL, BCrypt, Simple JWT (access 15 daqiqa) ✅ 2026-12-25 (tekshirilmagan)
+- [x] 1.2 `User` modeli (email bilan) va `0001_initial` migratsiyasi ✅ 2026-12-25 (tekshirilmagan)
+- [ ] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish
+
+### 1B. Ro'yxatdan o'tish
+- [ ] 1.4 `RegisterSerializer`: email, parol (minimal uzunlik, parol javobda qaytmaydi)
+- [ ] 1.5 `services.py`: `register_user()`, email kichik harfda, takroriy email rad etiladi
+- [ ] 1.6 `views.py` va `urls.py`: `POST /api/v1/auth/register`
+- [ ] 1.7 Test: muvaffaqiyatli, takroriy email, noto'g'ri ma'lumot, parol BCrypt'da saqlangan
+
+### 1C. Login va refresh
+- [ ] 1.8 `POST /api/v1/auth/login`: access va refresh token
+- [ ] 1.9 `POST /api/v1/auth/refresh`: yangi access token
+- [ ] 1.10 Test: login → refresh oqimi, noto'g'ri parol, yaroqsiz token (TZ talabi)
+
+### 1D. Joriy foydalanuvchi
+- [ ] 1.11 `GET /api/v1/users/me`: `X-User-Id` header bo'yicha (JWT'ni gateway tekshiradi)
+- [ ] 1.12 Test: header bor, header yo'q, bunday foydalanuvchi yo'q
+
+### 1E. `user.registered` eventi
+- [ ] 1.13 `events.py`: `pika` orqali publish (`event_id`, `user_id`, `email`; xabar durable)
+- [ ] 1.14 `transaction.on_commit()` orqali chaqirish
+- [ ] 1.15 RabbitMQ o'chiq bo'lsa: ro'yxatdan o'tish buzilmaydi, xato log'ga yoziladi
+- [ ] 1.16 Test: event commit'dan keyin bir marta chiqadi
+
+### 1F. Yakunlash
+- [ ] 1.17 Correlation ID'ni log'ga yozish
+- [ ] 1.18 Swagger'da hamma endpoint to'g'ri ko'rinishini tekshirish
+- [ ] 1.19 Postman'da to'liq oqim, hamma testlar o'tadi, merge
+
+## 2-bosqich. wallet-service (branch: `feature/wallet-service`)
+
+- [ ] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`)
+- [ ] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya
+- [ ] 2.3 `open_wallet()` service (takroriy chaqirilsa ikkinchi hamyon ochilmaydi)
+- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga
+- [ ] 2.5 `GET /api/v1/wallets/my`
+- [ ] 2.6 `Idempotency-Key` tekshiruvi (body boshqa bo'lsa 409)
+- [ ] 2.7 `POST /api/v1/wallets/my/topup`
+- [ ] 2.8 Transfer service: `atomic`, `id` tartibida `select_for_update()`, mablag' yetmasa 422
+- [ ] 2.9 `POST /api/v1/transfers` (email bo'yicha; o'ziga o'tkazish rad etiladi)
+- [ ] 2.10 `GET /api/v1/wallets/my/transactions` (pagination, filtr)
+- [ ] 2.11 Testlar: service va API
+- [ ] 2.12 Test: 50 ta parallel transfer, qarama-qarshi yo'nalish (`TransactionTestCase`)
+- [ ] 2.13 Test: idempotentlik
+
+**1-hafta nazorati:** register → login → top-up → transfer Postman'da ishlaydi.
+
+## 3-bosqich. gateway (branch: `feature/gateway`)
+
+- [ ] 3.1 So'rovni kerakli servisga uzatish (routing)
+- [ ] 3.2 JWT tekshiruvi (register, login, refresh ochiq)
+- [ ] 3.3 Mijoz yuborgan `X-User-Id`ni o'chirish, o'zinikini qo'shish
+- [ ] 3.4 `X-Correlation-Id` yaratish va uzatish
+- [ ] 3.5 CORS va servis ishlamayotgandagi xato javobi
+- [ ] 3.6 Test: tokensiz 401, soxta `X-User-Id` o'tmaydi
+
+## 4-bosqich. Eventlar va notification-service (branch: `feature/notifications`)
+
+- [ ] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`)
+- [ ] 4.2 `Notification` va `ProcessedEvent` modellari, migratsiya
+- [ ] 4.3 Consumer: `wallet.#`, `event_id` bo'yicha deduplikatsiya, `ack` commit'dan keyin
+- [ ] 4.4 Yaroqsiz xabar DLQ'ga
+- [ ] 4.5 `GET /api/v1/notifications/my` (o'qilgan/o'qilmagan filtri), o'qilgan deb belgilash
+- [ ] 4.6 Test: takroriy event bitta bildirishnoma yaratadi
+
+**2-hafta nazorati:** gateway, RabbitMQ, notification ulangan; concurrency va idempotency testlari o'tadi.
+
+## 5-bosqich. frontend (branch: `feature/frontend`)
+
+- [ ] 5.1 `api.js`: `fetch`, token saqlash, avtomatik refresh, login'ga yo'naltirish
+- [ ] 5.2 Register va login sahifalari
+- [ ] 5.3 Dashboard: balans va oxirgi 10 tranzaksiya
+- [ ] 5.4 Top-up sahifasi
+- [ ] 5.5 Transfer sahifasi (tushunarli xato xabarlari)
+- [ ] 5.6 Bildirishnomalar sahifasi
+
+## 6-bosqich. Yakunlash
+
+- [ ] 6.1 README: diagramma, ishga tushirish, qarorlar va trade-off'lar, "Nimani qilmadim va nega"
+- [ ] 6.2 Noldan `docker compose up` bilan butun tizimni tekshirish
+- [ ] 6.3 UI orqali to'liq oqim
+- [ ] 6.4 Himoya savollari (TZ 7-bo'lim)
+
+**3-hafta nazorati:** UI tayyor, butun tizim ishga tushadi, himoyaga tayyor.
+
+## Bonus (vaqt qolsa)
+
+- [ ] Outbox pattern
+- [ ] Refresh token rotation
+- [ ] Kunlik transfer limiti
+- [ ] Prometheus va Grafana
+- [ ] Real-time bildirishnoma (SSE yoki WebSocket)
