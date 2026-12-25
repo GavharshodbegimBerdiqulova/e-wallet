@@ -5,7 +5,7 @@ TZ: [texnik-topshiriq.pdf](texnik-topshiriq.pdf)
 **Belgilash:** `[ ]` qilinmagan, `[x]` bajarilgan (yonida sana: `✅ 2026-12-25`).
 Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
-**Har bir bosqich tartibi:** feature branch → kod → test → qisqa tushuntirish → commit → merge request.
+**Har bir bosqich tartibi:** kod → test → qisqa tushuntirish → commit (hammasi `main` branch'ida).
 
 ---
 
@@ -18,7 +18,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [ ] 0.5 `.env.example`dan `.env` yaratish
 - [ ] 0.6 `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build` bilan tekshirish
 
-## 1-bosqich. auth-service (branch: `feature/auth-service`)
+## 1-bosqich. auth-service
 
 ### 1A. Asos
 - [x] 1.1 `settings.py`: PostgreSQL, BCrypt, Simple JWT (access 15 daqiqa) ✅ 2026-12-25
@@ -49,9 +49,9 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 ### 1F. Yakunlash
 - [x] 1.17 Correlation ID'ni log'ga yozish ✅ 2026-12-25
 - [x] 1.18 Swagger'da hamma endpoint to'g'ri ko'rinishini tekshirish ✅ 2026-12-25
-- [ ] 1.19 Postman'da to'liq oqim, hamma testlar o'tadi, merge
+- [ ] 1.19 Postman'da to'liq oqim, hamma testlar o'tadi
 
-## 2-bosqich. wallet-service (branch: `feature/wallet-service`)
+## 2-bosqich. wallet-service
 
 - [ ] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`)
 - [ ] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya
@@ -69,7 +69,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 **1-hafta nazorati:** register → login → top-up → transfer Postman'da ishlaydi.
 
-## 3-bosqich. gateway (branch: `feature/gateway`)
+## 3-bosqich. gateway
 
 - [ ] 3.1 So'rovni kerakli servisga uzatish (routing)
 - [ ] 3.2 JWT tekshiruvi (register, login, refresh ochiq)
@@ -78,7 +78,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [ ] 3.5 CORS va servis ishlamayotgandagi xato javobi
 - [ ] 3.6 Test: tokensiz 401, soxta `X-User-Id` o'tmaydi
 
-## 4-bosqich. Eventlar va notification-service (branch: `feature/notifications`)
+## 4-bosqich. Eventlar va notification-service
 
 - [ ] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`)
 - [ ] 4.2 `Notification` va `ProcessedEvent` modellari, migratsiya
@@ -89,7 +89,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 **2-hafta nazorati:** gateway, RabbitMQ, notification ulangan; concurrency va idempotency testlari o'tadi.
 
-## 5-bosqich. frontend (branch: `feature/frontend`)
+## 5-bosqich. frontend
 
 - [ ] 5.1 `api.js`: `fetch`, token saqlash, avtomatik refresh, login'ga yo'naltirish
 - [ ] 5.2 Register va login sahifalari
