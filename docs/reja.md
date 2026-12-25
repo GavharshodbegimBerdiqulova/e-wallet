@@ -12,18 +12,18 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 ## 0-bosqich. Tayyorgarlik
 
 - [x] 0.1 Monorepo skeleti (papkalar, `Dockerfile`, `requirements.txt`) ✅ 2026-12-25
-- [x] 0.2 `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`, `.gitignore` yozildi ✅ 2026-12-25 (ishga tushirib tekshirilmagan)
+- [x] 0.2 `docker-compose.yml`, `docker-compose.dev.yml`, `.env.example`, `.gitignore` yozildi ✅ 2026-12-25
 - [x] 0.3 Skelet commit qilindi ✅ 2026-12-25
-- [ ] 0.4 Docker Desktop o'rnatish
+- [x] 0.4 Docker Desktop o'rnatish ✅ 2026-12-25
 - [ ] 0.5 `.env.example`dan `.env` yaratish
-- [ ] 0.6 `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build` bilan tekshirish
+- [x] 0.6 `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build` bilan tekshirish ✅ 2026-12-25 (asosiy compose fayli bilan)
 
 ## 1-bosqich. auth-service
 
 ### 1A. Asos
 - [x] 1.1 `settings.py`: PostgreSQL, BCrypt, Simple JWT (access 15 daqiqa) ✅ 2026-12-25
 - [x] 1.2 `User` modeli (email bilan) va `0001_initial` migratsiyasi ✅ 2026-12-25
-- [x] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish ✅ 2026-12-25 (lokal PostgreSQL'da, Docker'siz)
+- [x] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish ✅ 2026-12-25
 
 ### 1B. Ro'yxatdan o'tish
 - [x] 1.4 `RegisterSerializer`: email, parol (minimal uzunlik, parol javobda qaytmaydi) ✅ 2026-12-25
@@ -41,7 +41,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [x] 1.12 Test: header bor, header yo'q, bunday foydalanuvchi yo'q ✅ 2026-12-25
 
 ### 1E. `user.registered` eventi
-- [ ] 1.13 `events.py`: `pika` orqali publish (`event_id`, `user_id`, `email`; xabar durable) (kod yozilgan, haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 1.13 `events.py`: `pika` orqali publish (`event_id`, `user_id`, `email`; xabar durable) ✅ 2026-12-25
 - [x] 1.14 `transaction.on_commit()` orqali chaqirish ✅ 2026-12-25
 - [x] 1.15 RabbitMQ o'chiq bo'lsa: ro'yxatdan o'tish buzilmaydi, xato log'ga yoziladi ✅ 2026-12-25
 - [x] 1.16 Test: event commit'dan keyin bir marta chiqadi ✅ 2026-12-25
@@ -56,7 +56,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [x] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`) ✅ 2026-12-25
 - [x] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya ✅ 2026-12-25
 - [x] 2.3 `open_wallet()` service (takroriy chaqirilsa ikkinchi hamyon ochilmaydi) ✅ 2026-12-25
-- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga (eslatma: navbat hali yaratilmagan paytda chiqqan event yo'qoladi) (kod va test yozilgan, haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga (eslatma: navbat hali yaratilmagan paytda chiqqan event yo'qoladi) ✅ 2026-12-25
 - [x] 2.5 `GET /api/v1/wallets/my` ✅ 2026-12-25
 - [x] 2.6 `Idempotency-Key` tekshiruvi (body boshqa bo'lsa 409) ✅ 2026-12-25
 - [x] 2.7 `POST /api/v1/wallets/my/topup` ✅ 2026-12-25
@@ -80,10 +80,10 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 ## 4-bosqich. Eventlar va notification-service
 
-- [x] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`) ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 4.1 wallet: `wallet.topup.completed` va `wallet.transfer.completed` (`on_commit`) ✅ 2026-12-25
 - [x] 4.2 `Notification` va `ProcessedEvent` modellari, migratsiya ✅ 2026-12-25
-- [x] 4.3 Consumer: `wallet.#`, `event_id` bo'yicha deduplikatsiya, `ack` commit'dan keyin ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
-- [x] 4.4 Yaroqsiz xabar DLQ'ga ✅ 2026-12-25 (haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 4.3 Consumer: `wallet.#`, `event_id` bo'yicha deduplikatsiya, `ack` commit'dan keyin ✅ 2026-12-25
+- [x] 4.4 Yaroqsiz xabar DLQ'ga ✅ 2026-12-25
 - [x] 4.5 `GET /api/v1/notifications/my` (o'qilgan/o'qilmagan filtri), o'qilgan deb belgilash ✅ 2026-12-25
 - [x] 4.6 Test: takroriy event bitta bildirishnoma yaratadi ✅ 2026-12-25
 
