@@ -8,4 +8,5 @@ urlpatterns = [
     path("api/v1/auth/login", TokenObtainPairView.as_view()),
     path("api/v1/auth/refresh", TokenRefreshView.as_view()),
     path("api/v1/users/me", views.me),
+    path("internal/users/<int:user_id>/profile", views.internal_profile),
 ]

@@ -12,16 +12,28 @@
     <a href="topup.html">To'ldirish</a>
     <a href="transfer.html">O'tkazish</a>
     <a href="notifications.html">Bildirishnomalar</a>
+    <a href="profile.html">Profil</a>
     <button id="logout" type="button">Chiqish</button>
   </nav>
   <h1>Pul o'tkazish</h1>
   <form id="money-form" data-path="/transfers">
-    <label>Qabul qiluvchi email <input name="email" type="email" required></label>
-    <label>Summa (so'm) <input name="amount" inputmode="decimal" required></label>
-    <button>O'tkazish</button>
+    <label>Email yoki hamyon raqami <input name="recipient" autocomplete="off" required></label>
+    <p id="hint" class="hint"></p>
+
+    <div id="profile" class="profile" hidden>
+      <img id="avatar" class="avatar" alt="">
+      <div><strong id="name"></strong><br><span id="wallet-number"></span></div>
+    </div>
+
+    <div id="amount-block" hidden>
+      <p class="hint">Balansingiz: <span id="my-balance"></span></p>
+      <label>Summa (so'm) <input name="amount" inputmode="decimal" required></label>
+      <span id="tip" class="tip"><button disabled>O'tkazish</button></span>
+    </div>
   </form>
   <p id="message"></p>
   <script src="js/api.js"></script>
   <script src="js/wallet.js"></script>
+  <script src="js/transfer.js"></script>
 </body>
 </html>

@@ -9,14 +9,24 @@ class TopupSerializer(serializers.Serializer):
     amount = serializers.IntegerField(min_value=1, max_value=MAX_AMOUNT)
 
 
-class TransferSerializer(TopupSerializer):
-    email = serializers.EmailField()
+class RecipientSerializer(serializers.Serializer):
+    email = serializers.EmailField(required=False)
+    number = serializers.RegexField(r"^[0-9]{16}$", required=False)
+
+    def validate(self, data):
+        if ("email" in data) == ("number" in data):
+            raise serializers.ValidationError("Email yoki hamyon raqamidan bittasini yuboring.")
+        return data
+
+
+class TransferSerializer(RecipientSerializer, TopupSerializer):
+    pass
 
 
 class WalletSerializer(serializers.ModelSerializer):
     class Meta:
         model = Wallet
-        fields = ["id", "email", "balance", "created_at"]
+        fields = ["id", "number", "email", "balance", "created_at"]
 
 
 class TransactionSerializer(serializers.ModelSerializer):

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil — E-Wallet</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="dashboard.html">Hamyon</a>
+    <a href="topup.html">To'ldirish</a>
+    <a href="transfer.html">O'tkazish</a>
+    <a href="notifications.html">Bildirishnomalar</a>
+    <a href="profile.html">Profil</a>
+    <button id="logout" type="button">Chiqish</button>
+  </nav>
+  <h1>Profil</h1>
+  <form id="profile-form">
+    <img id="avatar" class="avatar big" alt="" hidden>
+    <label>Rasm <input name="photo" type="file" accept="image/jpeg,image/png"></label>
+    <label>Ism <input name="first_name" maxlength="50" required></label>
+    <label>Familiya <input name="last_name" maxlength="50" required></label>
+    <button>Saqlash</button>
+  </form>
+  <p id="message"></p>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

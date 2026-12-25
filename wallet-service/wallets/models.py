@@ -1,11 +1,17 @@
+import secrets
 import uuid
 
 from django.db import models
 
 
+def new_wallet_number():
+    return "".join(secrets.choice("0123456789") for _ in range(16))
+
+
 class Wallet(models.Model):
     user_id = models.BigIntegerField(unique=True)  # auth-service'dagi foydalanuvchi ID'si
-    email = models.EmailField(unique=True)  # transfer email bo'yicha qilinadi
+    email = models.EmailField(unique=True)
+    number = models.CharField(max_length=16, unique=True, default=new_wallet_number)
     balance = models.BigIntegerField(default=0)  # tiyinda
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -107,6 +107,13 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 **3-hafta nazorati:** UI tayyor, butun tizim ishga tushadi, himoyaga tayyor.
 
+## Qo'shimcha funksiyalar (TZ'dan tashqari)
+
+- [x] 7.1 Ism, familiya va profil rasmi (auth-service) ✅ 2026-12-25
+- [x] 7.2 Hamyon raqami (wallet-service) ✅ 2026-12-25
+- [x] 7.3 Qabul qiluvchini email yoki raqam bo'yicha qidirish ✅ 2026-12-25
+- [x] 7.4 UI: profil sahifasi, transferda profil va tugma holati ✅ 2026-12-25
+
 ## Bonus (vaqt qolsa)
 
 - [ ] Outbox pattern

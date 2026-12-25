@@ -35,14 +35,21 @@ def topup(user_id, amount):
     return result
 
 
-@transaction.atomic
-def transfer(user_id, email, amount):
-    sender_id = get_wallet(user_id).id
-    receiver = Wallet.objects.filter(email=email.lower()).first()
+def find_receiver(sender_id, email=None, number=None):
+    """Email yoki hamyon raqami bo'yicha qabul qiluvchini topadi."""
+    wallets = Wallet.objects.filter(number=number) if number else Wallet.objects.filter(email=email.lower())
+    receiver = wallets.first()
     if receiver is None:
         raise WalletNotFound("Qabul qiluvchi topilmadi.")
     if receiver.id == sender_id:
-        raise ValidationError({"email": ["O'zingizga pul o'tkazib bo'lmaydi."]})
+        raise ValidationError({"detail": "O'zingizga pul o'tkazib bo'lmaydi."})
+    return receiver
+
+
+@transaction.atomic
+def transfer(user_id, email=None, amount=0, number=None):
+    sender_id = get_wallet(user_id).id
+    receiver = find_receiver(sender_id, email, number)
 
     # ikkala hamyon doim id tartibida qulflanadi, shuning uchun deadlock bo'lmaydi
     locked = Wallet.objects.select_for_update().filter(id__in=[sender_id, receiver.id]).order_by("id")

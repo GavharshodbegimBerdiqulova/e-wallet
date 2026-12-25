@@ -83,3 +83,24 @@ class MeTests(APITestCase):
 
     def test_me_unknown_user(self):
         self.assertEqual(self.client.get(ME, HTTP_X_USER_ID="999").status_code, 404)
+
+
+class ProfileTests(APITestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(**DATA)
+
+    def patch_me(self, data):
+        return self.client.patch(ME, data, format="json", HTTP_X_USER_ID=str(self.user.id))
+
+    def test_update_name_and_avatar(self):
+        avatar = "data:image/png;base64,iVBORw0KGgo="
+        response = self.patch_me({"first_name": "Ali", "last_name": "Valiyev", "avatar": avatar})
+        self.assertEqual(response.status_code, 200)
+
+        public = self.client.get(f"/internal/users/{self.user.id}/profile").data
+        self.assertEqual(public, {"first_name": "Ali", "last_name": "Valiyev", "avatar": avatar})
+
+    def test_bad_avatar(self):
+        for avatar in ["salom", "data:image/png;base64,c2Fsb20=", "data:image/svg+xml;base64,PHN2Zz4=",
+                       "data:image/png;base64," + "A" * 200000]:
+            self.assertEqual(self.patch_me({"avatar": avatar}).status_code, 400, avatar[:40])

@@ -53,6 +53,11 @@ function formatMoney(tiyin) {
   return som + "," + rest + " so'm";
 }
 
+// 1234567812345678 -> "1234 5678 1234 5678"
+function formatNumber(number) {
+  return number.replace(/(\d{4})(?=\d)/g, "$1 ");
+}
+
 function showMessage(text, isError) {
   const element = document.getElementById("message");
   element.textContent = text;

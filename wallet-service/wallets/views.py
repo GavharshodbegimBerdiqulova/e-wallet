@@ -7,7 +7,9 @@ from rest_framework.response import Response
 from . import services
 from .exceptions import Unauthorized
 from .idempotency import run_once
+from .profiles import get_profile
 from .serializers import (
+    RecipientSerializer,
     TopupSerializer,
     TransactionFilterSerializer,
     TransactionSerializer,
@@ -49,6 +51,18 @@ def money_operation(request, endpoint, serializer_class, service):
 def my_wallet(request):
     wallet = services.get_wallet(get_user_id(request))
     return Response(WalletSerializer(wallet).data)
+
+
+@extend_schema(parameters=[USER_HEADER, RecipientSerializer], responses=dict)
+@api_view(["GET"])
+def lookup(request):
+    """Pul o'tkazishdan oldin qabul qiluvchini ko'rsatish."""
+    sender = services.get_wallet(get_user_id(request))
+    serializer = RecipientSerializer(data=request.query_params)
+    serializer.is_valid(raise_exception=True)
+    receiver = services.find_receiver(sender.id, **serializer.validated_data)
+    profile = get_profile(receiver.user_id, request.headers.get("X-Correlation-Id", ""))
+    return Response({"number": receiver.number, **profile})
 
 
 @extend_schema(

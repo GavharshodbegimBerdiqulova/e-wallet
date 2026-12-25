@@ -48,6 +48,7 @@ services:
       DB_USER: wallet
       DB_PASSWORD: ${WALLET_DB_PASSWORD:-wallet_dev}
       DB_HOST: wallet-db
+      AUTH_SERVICE_URL: http://auth-service:8000
       RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
     depends_on:

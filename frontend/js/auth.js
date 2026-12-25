@@ -6,7 +6,7 @@ function post(path, data) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = { email: form.email.value, password: form.password.value };
+  const data = Object.fromEntries(new FormData(form)); // formadagi hamma maydon
 
   try {
     if (form.dataset.mode === "register") {

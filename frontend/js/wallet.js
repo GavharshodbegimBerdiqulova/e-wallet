@@ -21,6 +21,7 @@ async function loadDashboard() {
   const wallet = await response.json();
   showMessage("", false);
   document.getElementById("email").textContent = wallet.email;
+  document.getElementById("number").textContent = formatNumber(wallet.number);
   document.getElementById("balance").textContent = formatMoney(wallet.balance);
 
   const history = await api("/wallets/my/transactions"); // birinchi sahifa: oxirgi 10 ta
@@ -38,6 +39,12 @@ async function loadDashboard() {
   }
 }
 
+// kiritilgan matn hamyon raqamimi yoki emailmi
+function recipientData(text) {
+  const digits = text.replace(/\s/g, "");
+  return /^\d{16}$/.test(digits) ? { number: digits } : { email: text.trim() };
+}
+
 // top-up va transfer formasi
 function setupMoneyForm(form) {
   const button = form.querySelector("button");
@@ -52,7 +59,7 @@ function setupMoneyForm(form) {
     if (amount === null) return showMessage("Summani to'g'ri kiriting, masalan 1500 yoki 1500,50.", true);
 
     const data = { amount };
-    if (form.email) data.email = form.email.value;
+    if (form.recipient) Object.assign(data, recipientData(form.recipient.value));
     key = key || crypto.randomUUID();
     button.disabled = true;
 
@@ -73,6 +80,7 @@ function setupMoneyForm(form) {
       showMessage("Serverga ulanib bo'lmadi. Qayta urinib ko'ring.", true);
     }
     button.disabled = false;
+    form.dispatchEvent(new Event("done"));
   });
 }
 
