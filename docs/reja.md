@@ -26,7 +26,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [ ] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish
 
 ### 1B. Ro'yxatdan o'tish
-- [ ] 1.4 `RegisterSerializer`: email, parol (minimal uzunlik, parol javobda qaytmaydi)
+- [x] 1.4 `RegisterSerializer`: email, parol (minimal uzunlik, parol javobda qaytmaydi) ✅ 2026-12-25
 - [ ] 1.5 `services.py`: `register_user()`, email kichik harfda, takroriy email rad etiladi
 - [ ] 1.6 `views.py` va `urls.py`: `POST /api/v1/auth/register`
 - [ ] 1.7 Test: muvaffaqiyatli, takroriy email, noto'g'ri ma'lumot, parol BCrypt'da saqlangan
