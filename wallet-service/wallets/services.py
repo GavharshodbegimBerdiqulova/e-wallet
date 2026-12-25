@@ -1,1 +1,66 @@
-"""TODO: hamyon ochish, topup, transfer."""
+from django.db import transaction
+from rest_framework.exceptions import ValidationError
+
+from .exceptions import InsufficientFunds, WalletNotFound
+from .models import Transaction, Wallet
+
+
+def open_wallet(user_id, email):
+    # event ikki marta kelsa ham ikkinchi hamyon ochilmaydi
+    wallet, _ = Wallet.objects.get_or_create(user_id=user_id, defaults={"email": email.lower()})
+    return wallet
+
+
+def get_wallet(user_id):
+    wallet = Wallet.objects.filter(user_id=user_id).first()
+    if wallet is None:
+        raise WalletNotFound()
+    return wallet
+
+
+@transaction.atomic
+def topup(user_id, amount):
+    wallet = Wallet.objects.select_for_update().filter(user_id=user_id).first()
+    if wallet is None:
+        raise WalletNotFound()
+    wallet.balance += amount
+    wallet.save()
+    return Transaction.objects.create(
+        wallet=wallet, type=Transaction.Type.TOPUP, amount=amount, balance_after=wallet.balance
+    )
+
+
+@transaction.atomic
+def transfer(user_id, email, amount):
+    sender_id = get_wallet(user_id).id
+    receiver = Wallet.objects.filter(email=email.lower()).first()
+    if receiver is None:
+        raise WalletNotFound("Qabul qiluvchi topilmadi.")
+    if receiver.id == sender_id:
+        raise ValidationError({"email": ["O'zingizga pul o'tkazib bo'lmaydi."]})
+
+    # ikkala hamyon doim id tartibida qulflanadi, shuning uchun deadlock bo'lmaydi
+    locked = Wallet.objects.select_for_update().filter(id__in=[sender_id, receiver.id]).order_by("id")
+    wallets = {wallet.id: wallet for wallet in locked}
+    sender, receiver = wallets[sender_id], wallets[receiver.id]
+
+    # balans qulflangandan keyin tekshiriladi
+    if sender.balance < amount:
+        raise InsufficientFunds()
+
+    sender.balance -= amount
+    receiver.balance += amount
+    sender.save()
+    receiver.save()
+
+    out = Transaction.objects.create(
+        wallet=sender, type=Transaction.Type.TRANSFER_OUT, amount=amount, balance_after=sender.balance
+    )
+    Transaction.objects.create(
+        wallet=receiver,
+        type=Transaction.Type.TRANSFER_IN,
+        amount=amount,
+        balance_after=receiver.balance,
+        reference_id=out.reference_id,
+    )
+    return out

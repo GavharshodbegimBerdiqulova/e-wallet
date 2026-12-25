@@ -53,19 +53,19 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 ## 2-bosqich. wallet-service
 
-- [ ] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`)
-- [ ] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya
-- [ ] 2.3 `open_wallet()` service (takroriy chaqirilsa ikkinchi hamyon ochilmaydi)
-- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga (eslatma: navbat hali yaratilmagan paytda chiqqan event yo'qoladi)
-- [ ] 2.5 `GET /api/v1/wallets/my`
-- [ ] 2.6 `Idempotency-Key` tekshiruvi (body boshqa bo'lsa 409)
-- [ ] 2.7 `POST /api/v1/wallets/my/topup`
-- [ ] 2.8 Transfer service: `atomic`, `id` tartibida `select_for_update()`, mablag' yetmasa 422
-- [ ] 2.9 `POST /api/v1/transfers` (email bo'yicha; o'ziga o'tkazish rad etiladi)
-- [ ] 2.10 `GET /api/v1/wallets/my/transactions` (pagination, filtr)
-- [ ] 2.11 Testlar: service va API
-- [ ] 2.12 Test: 50 ta parallel transfer, qarama-qarshi yo'nalish (`TransactionTestCase`)
-- [ ] 2.13 Test: idempotentlik
+- [x] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`) ✅ 2026-12-25
+- [x] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya ✅ 2026-12-25
+- [x] 2.3 `open_wallet()` service (takroriy chaqirilsa ikkinchi hamyon ochilmaydi) ✅ 2026-12-25
+- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga (eslatma: navbat hali yaratilmagan paytda chiqqan event yo'qoladi) (kod va test yozilgan, haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 2.5 `GET /api/v1/wallets/my` ✅ 2026-12-25
+- [x] 2.6 `Idempotency-Key` tekshiruvi (body boshqa bo'lsa 409) ✅ 2026-12-25
+- [x] 2.7 `POST /api/v1/wallets/my/topup` ✅ 2026-12-25
+- [x] 2.8 Transfer service: `atomic`, `id` tartibida `select_for_update()`, mablag' yetmasa 422 ✅ 2026-12-25
+- [x] 2.9 `POST /api/v1/transfers` (email bo'yicha; o'ziga o'tkazish rad etiladi) ✅ 2026-12-25
+- [x] 2.10 `GET /api/v1/wallets/my/transactions` (pagination, filtr) ✅ 2026-12-25
+- [x] 2.11 Testlar: service va API ✅ 2026-12-25
+- [x] 2.12 Test: 50 ta parallel transfer, qarama-qarshi yo'nalish (`TransactionTestCase`) ✅ 2026-12-25
+- [x] 2.13 Test: idempotentlik ✅ 2026-12-25
 
 **1-hafta nazorati:** register → login → top-up → transfer Postman'da ishlaydi.
 
