@@ -7,7 +7,22 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <nav>
+    <a href="dashboard.html">Hamyon</a>
+    <a href="topup.html">To'ldirish</a>
+    <a href="transfer.html">O'tkazish</a>
+    <a href="notifications.html">Bildirishnomalar</a>
+    <button id="logout" type="button">Chiqish</button>
+  </nav>
   <h1>Bildirishnomalar</h1>
+  <select id="filter">
+    <option value="">Hammasi</option>
+    <option value="false">O'qilmagan</option>
+    <option value="true">O'qilgan</option>
+  </select>
+  <ul id="list"></ul>
+  <button id="more" type="button" hidden>Yana ko'rsatish</button>
+  <p id="message"></p>
   <script src="js/api.js"></script>
   <script src="js/notifications.js"></script>
 </body>

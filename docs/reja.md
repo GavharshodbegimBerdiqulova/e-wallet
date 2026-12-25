@@ -91,18 +91,18 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 
 ## 5-bosqich. frontend
 
-- [ ] 5.1 `api.js`: `fetch`, token saqlash, avtomatik refresh, login'ga yo'naltirish
-- [ ] 5.2 Register va login sahifalari
-- [ ] 5.3 Dashboard: balans va oxirgi 10 tranzaksiya
-- [ ] 5.4 Top-up sahifasi
-- [ ] 5.5 Transfer sahifasi (tushunarli xato xabarlari)
-- [ ] 5.6 Bildirishnomalar sahifasi
+- [x] 5.1 `api.js`: `fetch`, token saqlash, avtomatik refresh, login'ga yo'naltirish ✅ 2026-12-25
+- [x] 5.2 Register va login sahifalari ✅ 2026-12-25
+- [x] 5.3 Dashboard: balans va oxirgi 10 tranzaksiya ✅ 2026-12-25
+- [x] 5.4 Top-up sahifasi ✅ 2026-12-25
+- [x] 5.5 Transfer sahifasi (tushunarli xato xabarlari) ✅ 2026-12-25
+- [x] 5.6 Bildirishnomalar sahifasi ✅ 2026-12-25
 
 ## 6-bosqich. Yakunlash
 
 - [ ] 6.1 README: diagramma, ishga tushirish, qarorlar va trade-off'lar, "Nimani qilmadim va nega"
 - [ ] 6.2 Noldan `docker compose up` bilan butun tizimni tekshirish
-- [ ] 6.3 UI orqali to'liq oqim
+- [x] 6.3 UI orqali to'liq oqim ✅ 2026-12-25
 - [ ] 6.4 Himoya savollari (TZ 7-bo'lim)
 
 **3-hafta nazorati:** UI tayyor, butun tizim ishga tushadi, himoyaga tayyor.

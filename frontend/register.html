@@ -6,8 +6,15 @@
   <title>Ro'yxatdan o'tish — E-Wallet</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="public">
   <h1>Ro'yxatdan o'tish</h1>
+  <form id="auth-form" data-mode="register">
+    <label>Email <input name="email" type="email" required></label>
+    <label>Parol <input name="password" type="password" minlength="8" required></label>
+    <button>Ro'yxatdan o'tish</button>
+  </form>
+  <p><a href="index.html">Kirish</a></p>
+  <p id="message"></p>
   <script src="js/api.js"></script>
   <script src="js/auth.js"></script>
 </body>

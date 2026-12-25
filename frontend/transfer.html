@@ -7,7 +7,20 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <nav>
+    <a href="dashboard.html">Hamyon</a>
+    <a href="topup.html">To'ldirish</a>
+    <a href="transfer.html">O'tkazish</a>
+    <a href="notifications.html">Bildirishnomalar</a>
+    <button id="logout" type="button">Chiqish</button>
+  </nav>
   <h1>Pul o'tkazish</h1>
+  <form id="money-form" data-path="/transfers">
+    <label>Qabul qiluvchi email <input name="email" type="email" required></label>
+    <label>Summa (so'm) <input name="amount" inputmode="decimal" required></label>
+    <button>O'tkazish</button>
+  </form>
+  <p id="message"></p>
   <script src="js/api.js"></script>
   <script src="js/wallet.js"></script>
 </body>

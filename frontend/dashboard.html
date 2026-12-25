@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard — E-Wallet</title>
+  <title>Hamyon — E-Wallet</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>Dashboard</h1>
+  <nav>
+    <a href="dashboard.html">Hamyon</a>
+    <a href="topup.html">To'ldirish</a>
+    <a href="transfer.html">O'tkazish</a>
+    <a href="notifications.html">Bildirishnomalar</a>
+    <button id="logout" type="button">Chiqish</button>
+  </nav>
+  <h1>Hamyon</h1>
+  <p id="email"></p>
+  <p id="balance"></p>
+  <h2>Oxirgi 10 ta tranzaksiya</h2>
+  <table>
+    <thead><tr><th>Sana</th><th>Turi</th><th>Summa</th><th>Qoldiq</th></tr></thead>
+    <tbody id="transactions"></tbody>
+  </table>
+  <p id="message"></p>
   <script src="js/api.js"></script>
   <script src="js/wallet.js"></script>
 </body>
