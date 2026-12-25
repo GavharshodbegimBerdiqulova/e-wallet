@@ -21,34 +21,34 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 ## 1-bosqich. auth-service (branch: `feature/auth-service`)
 
 ### 1A. Asos
-- [x] 1.1 `settings.py`: PostgreSQL, BCrypt, Simple JWT (access 15 daqiqa) ✅ 2026-12-25 (tekshirilmagan)
-- [x] 1.2 `User` modeli (email bilan) va `0001_initial` migratsiyasi ✅ 2026-12-25 (tekshirilmagan)
-- [ ] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish
+- [x] 1.1 `settings.py`: PostgreSQL, BCrypt, Simple JWT (access 15 daqiqa) ✅ 2026-12-25
+- [x] 1.2 `User` modeli (email bilan) va `0001_initial` migratsiyasi ✅ 2026-12-25
+- [x] 1.3 Servisni ko'tarish: `/health` va `/api/docs/` ochilishini tekshirish ✅ 2026-12-25 (lokal PostgreSQL'da, Docker'siz)
 
 ### 1B. Ro'yxatdan o'tish
 - [x] 1.4 `RegisterSerializer`: email, parol (minimal uzunlik, parol javobda qaytmaydi) ✅ 2026-12-25
-- [ ] 1.5 `services.py`: `register_user()`, email kichik harfda, takroriy email rad etiladi
-- [ ] 1.6 `views.py` va `urls.py`: `POST /api/v1/auth/register`
-- [ ] 1.7 Test: muvaffaqiyatli, takroriy email, noto'g'ri ma'lumot, parol BCrypt'da saqlangan
+- [x] 1.5 `services.py`: `register_user()`, email kichik harfda, takroriy email rad etiladi ✅ 2026-12-25
+- [x] 1.6 `views.py` va `urls.py`: `POST /api/v1/auth/register` ✅ 2026-12-25
+- [x] 1.7 Test: muvaffaqiyatli, takroriy email, noto'g'ri ma'lumot, parol BCrypt'da saqlangan ✅ 2026-12-25
 
 ### 1C. Login va refresh
-- [ ] 1.8 `POST /api/v1/auth/login`: access va refresh token
-- [ ] 1.9 `POST /api/v1/auth/refresh`: yangi access token
-- [ ] 1.10 Test: login → refresh oqimi, noto'g'ri parol, yaroqsiz token (TZ talabi)
+- [x] 1.8 `POST /api/v1/auth/login`: access va refresh token ✅ 2026-12-25
+- [x] 1.9 `POST /api/v1/auth/refresh`: yangi access token ✅ 2026-12-25
+- [x] 1.10 Test: login → refresh oqimi, noto'g'ri parol, yaroqsiz token (TZ talabi) ✅ 2026-12-25
 
 ### 1D. Joriy foydalanuvchi
-- [ ] 1.11 `GET /api/v1/users/me`: `X-User-Id` header bo'yicha (JWT'ni gateway tekshiradi)
-- [ ] 1.12 Test: header bor, header yo'q, bunday foydalanuvchi yo'q
+- [x] 1.11 `GET /api/v1/users/me`: `X-User-Id` header bo'yicha (JWT'ni gateway tekshiradi) ✅ 2026-12-25
+- [x] 1.12 Test: header bor, header yo'q, bunday foydalanuvchi yo'q ✅ 2026-12-25
 
 ### 1E. `user.registered` eventi
-- [ ] 1.13 `events.py`: `pika` orqali publish (`event_id`, `user_id`, `email`; xabar durable)
-- [ ] 1.14 `transaction.on_commit()` orqali chaqirish
-- [ ] 1.15 RabbitMQ o'chiq bo'lsa: ro'yxatdan o'tish buzilmaydi, xato log'ga yoziladi
-- [ ] 1.16 Test: event commit'dan keyin bir marta chiqadi
+- [ ] 1.13 `events.py`: `pika` orqali publish (`event_id`, `user_id`, `email`; xabar durable) (kod yozilgan, haqiqiy RabbitMQ bilan tekshirilmagan)
+- [x] 1.14 `transaction.on_commit()` orqali chaqirish ✅ 2026-12-25
+- [x] 1.15 RabbitMQ o'chiq bo'lsa: ro'yxatdan o'tish buzilmaydi, xato log'ga yoziladi ✅ 2026-12-25
+- [x] 1.16 Test: event commit'dan keyin bir marta chiqadi ✅ 2026-12-25
 
 ### 1F. Yakunlash
-- [ ] 1.17 Correlation ID'ni log'ga yozish
-- [ ] 1.18 Swagger'da hamma endpoint to'g'ri ko'rinishini tekshirish
+- [x] 1.17 Correlation ID'ni log'ga yozish ✅ 2026-12-25
+- [x] 1.18 Swagger'da hamma endpoint to'g'ri ko'rinishini tekshirish ✅ 2026-12-25
 - [ ] 1.19 Postman'da to'liq oqim, hamma testlar o'tadi, merge
 
 ## 2-bosqich. wallet-service (branch: `feature/wallet-service`)
@@ -56,7 +56,7 @@ Qadam faqat tekshiruvdan o'tgandan keyin `[x]` bo'ladi.
 - [ ] 2.1 `Wallet` modeli: `user_id`, `email`, `balance` (tiyin, `BigIntegerField`, `CheckConstraint`)
 - [ ] 2.2 `Transaction` va `IdempotencyRecord` modellari, migratsiya
 - [ ] 2.3 `open_wallet()` service (takroriy chaqirilsa ikkinchi hamyon ochilmaydi)
-- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga
+- [ ] 2.4 Consumer: `user.registered` → hamyon; `ack` commit'dan keyin; yaroqsiz xabar DLQ'ga (eslatma: navbat hali yaratilmagan paytda chiqqan event yo'qoladi)
 - [ ] 2.5 `GET /api/v1/wallets/my`
 - [ ] 2.6 `Idempotency-Key` tekshiruvi (body boshqa bo'lsa 409)
 - [ ] 2.7 `POST /api/v1/wallets/my/topup`
