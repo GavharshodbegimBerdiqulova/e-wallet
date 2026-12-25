@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="244" height="72" viewBox="0 0 244 72">
+  <rect x="4" y="8" width="56" height="56" rx="14" fill="#2563eb"/>
+  <rect x="15" y="23" width="34" height="27" rx="5" fill="#fff"/>
+  <rect x="34" y="31" width="19" height="11" rx="4" fill="#93c5fd"/>
+  <circle cx="40" cy="36.5" r="2.5" fill="#1d4ed8"/>
+  <text x="74" y="50" font-family="-apple-system, 'Segoe UI', Arial, sans-serif" font-size="42" font-weight="800" fill="#1f2937">E-<tspan fill="#2563eb">Wallet</tspan></text>
+</svg>
