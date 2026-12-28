@@ -1,0 +1,40 @@
+# auth-service: o'z bazasi bilan. Ishga tushirish: shu papkada `docker compose up --build`
+name: ewallet  # hamma fayllarda bir xil: bitta tarmoq va bitta RabbitMQ
+
+include:
+  - ../infra/docker-compose.yml
+
+services:
+  auth-service:
+    build: .
+    image: ewallet/auth-service
+    command: sh -c "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2"
+    environment:
+      DB_NAME: auth
+      DB_USER: auth
+      DB_PASSWORD: ${AUTH_DB_PASSWORD:-auth_dev}
+      DB_HOST: auth-db
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:-dev-only-jwt-key-change-me-32-bytes-min}
+    depends_on:
+      auth-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  auth-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: auth
+      POSTGRES_USER: auth
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD:-auth_dev}
+    volumes:
+      - auth-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth -d auth"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  auth-db-data:

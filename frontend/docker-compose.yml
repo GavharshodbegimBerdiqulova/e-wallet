@@ -1,0 +1,8 @@
+# frontend. Ishga tushirish: shu papkada `docker compose up --build`
+name: ewallet  # hamma fayllarda bir xil: bitta tarmoq va bitta RabbitMQ
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "3000:80"

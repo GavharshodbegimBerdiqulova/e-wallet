@@ -1,0 +1,7 @@
+# Papka ichida `docker compose up` qilinganda o'zi ulanadi.
+# Asosiy (ildizdagi) compose buni ishlatmaydi: u yerda ichki portlar yopiq qoladi.
+services:
+  notification-service:
+    ports: ["127.0.0.1:8003:8000"]
+  notification-db:
+    ports: ["127.0.0.1:5435:5432"]

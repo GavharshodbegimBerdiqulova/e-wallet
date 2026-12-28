@@ -1,0 +1,7 @@
+# Papka ichida `docker compose up` qilinganda o'zi ulanadi.
+# Asosiy (ildizdagi) compose buni ishlatmaydi: u yerda ichki portlar yopiq qoladi.
+services:
+  auth-service:
+    ports: ["127.0.0.1:8001:8000"]
+  auth-db:
+    ports: ["127.0.0.1:5433:5432"]

@@ -1,0 +1,57 @@
+# notification-service: o'z bazasi bilan. Ishga tushirish: shu papkada `docker compose up --build`
+name: ewallet  # hamma fayllarda bir xil: bitta tarmoq va bitta RabbitMQ
+
+include:
+  - ../infra/docker-compose.yml
+
+services:
+  notification-service:
+    build: .
+    image: ewallet/notification-service
+    command: sh -c "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2"
+    environment:
+      DB_NAME: notification
+      DB_USER: notification
+      DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-notification_dev}
+      DB_HOST: notification-db
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
+    depends_on:
+      notification-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  notification-consumer:
+    image: ewallet/notification-service
+    build: .
+    command: python manage.py consume_wallet_events
+    restart: on-failure
+    environment:
+      DB_NAME: notification
+      DB_USER: notification
+      DB_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-notification_dev}
+      DB_HOST: notification-db
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
+    depends_on:
+      notification-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  notification-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: notification
+      POSTGRES_USER: notification
+      POSTGRES_PASSWORD: ${NOTIFICATION_DB_PASSWORD:-notification_dev}
+    volumes:
+      - notification-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notification -d notification"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  notification-db-data:

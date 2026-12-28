@@ -1,0 +1,12 @@
+# Hamma servislar uchun umumiy RabbitMQ
+name: ewallet  # hamma fayllarda bir xil: bitta tarmoq va bitta RabbitMQ
+
+services:
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    ports:
+      - "127.0.0.1:15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 10

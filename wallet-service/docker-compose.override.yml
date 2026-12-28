@@ -1,0 +1,7 @@
+# Papka ichida `docker compose up` qilinganda o'zi ulanadi.
+# Asosiy (ildizdagi) compose buni ishlatmaydi: u yerda ichki portlar yopiq qoladi.
+services:
+  wallet-service:
+    ports: ["127.0.0.1:8002:8000"]
+  wallet-db:
+    ports: ["127.0.0.1:5434:5432"]

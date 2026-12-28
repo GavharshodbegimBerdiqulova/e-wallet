@@ -1,0 +1,58 @@
+# wallet-service: o'z bazasi bilan. Ishga tushirish: shu papkada `docker compose up --build`
+name: ewallet  # hamma fayllarda bir xil: bitta tarmoq va bitta RabbitMQ
+
+include:
+  - ../infra/docker-compose.yml
+
+services:
+  wallet-service:
+    build: .
+    image: ewallet/wallet-service
+    command: sh -c "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2"
+    environment:
+      DB_NAME: wallet
+      DB_USER: wallet
+      DB_PASSWORD: ${WALLET_DB_PASSWORD:-wallet_dev}
+      DB_HOST: wallet-db
+      AUTH_SERVICE_URL: http://auth-service:8000
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
+    depends_on:
+      wallet-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  wallet-consumer:
+    image: ewallet/wallet-service
+    build: .
+    command: python manage.py consume_user_events
+    restart: on-failure
+    environment:
+      DB_NAME: wallet
+      DB_USER: wallet
+      DB_PASSWORD: ${WALLET_DB_PASSWORD:-wallet_dev}
+      DB_HOST: wallet-db
+      RABBITMQ_URL: ${RABBITMQ_URL:-amqp://guest:guest@rabbitmq:5672/}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-secret-key-change-me}
+    depends_on:
+      wallet-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  wallet-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: wallet
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: ${WALLET_DB_PASSWORD:-wallet_dev}
+    volumes:
+      - wallet-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallet -d wallet"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  wallet-db-data:
