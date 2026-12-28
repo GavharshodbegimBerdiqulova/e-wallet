@@ -27,7 +27,15 @@ nav {
   border-radius: 10px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
-nav a:hover { text-decoration: underline; }
+nav { gap: 8px; }
+nav a {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+}
+nav a:hover { background: #1d4ed8; }
 nav button { margin-left: auto; background: #e5e7eb; color: #1f2937; }
 nav button:hover { background: #d1d5db; }
 
