@@ -34,6 +34,8 @@ class ConsumerTests(TestCase):
 
     def test_bad_messages_go_to_dlq(self, close):
         bad = [b"xato", b"[]", b"{}", json.dumps({**TRANSFER, "amount": "abc"}), json.dumps({**TRANSFER, "event_type": "x"})]
+        bad.append(json.dumps(TRANSFER).replace("5000000", "1e999"))  # cheksiz son
+        bad.append("[" * 100000)  # juda chuqur JSON
         for body in bad:
             channel = Mock()
             with self.assertLogs(level="ERROR"):

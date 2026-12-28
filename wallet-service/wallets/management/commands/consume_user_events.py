@@ -22,7 +22,7 @@ def on_message(channel, method, properties, body):
         if not isinstance(email, str) or not email:
             raise ValueError("email yo'q")
         open_wallet(user_id, email)
-    except (ValueError, KeyError, TypeError, DataError, IntegrityError):
+    except (ValueError, KeyError, TypeError, OverflowError, RecursionError, DataError, IntegrityError):
         # yaroqsiz xabar DLQ'ga ketadi, consumer ishlashda davom etadi
         logger.exception("Yaroqsiz xabar: %r", body)
         channel.basic_nack(delivery_tag=method.delivery_tag, requeue=False)

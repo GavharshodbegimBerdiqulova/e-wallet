@@ -47,7 +47,8 @@ class ConsumerTests(TestCase):
         self.assertEqual(channel.basic_ack.call_count, 2)
 
     def test_bad_messages_go_to_dlq(self, close):
-        for body in [b"xato", b"[]", b"{}", b'{"user_id": "abc", "email": "a@test.uz"}']:
+        for body in [b"xato", b"[]", b"{}", b'{"user_id": "abc", "email": "a@test.uz"}',
+                     b'{"user_id": 1e999, "email": "a@test.uz"}', b"[" * 100000]:
             channel = Mock()
             with self.assertLogs(level="ERROR"):
                 on_message(channel, Mock(delivery_tag=1), None, body)
